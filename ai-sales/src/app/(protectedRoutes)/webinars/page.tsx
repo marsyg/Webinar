@@ -1,13 +1,14 @@
+
 import React from 'react'
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs'
-import Home from '@/app/page'
-import { Divide, HomeIcon, Webcam } from 'lucide-react'
+import { HomeIcon, Webcam } from 'lucide-react'
 import PageHeader from '@/components/ReusableComponents/LayoutComponents/PageHeader'
 import { onAuthenticateUser } from '@/actions/auth'
 import { redirect } from 'next/navigation'
 import { getWebinarBypresnterId } from '@/actions/webinar'
 import WebinarCard from './_components/WebinarCard'
 import { Webinar } from '@prisma/client'
+import CreateWebinar from '@/components/ReusableComponents/CreateWebinar'
 type Props = {}
 
 const page = async (props: Props) => {
@@ -16,7 +17,7 @@ const page = async (props: Props) => {
         redirect('/sign-in');
     }
 
-    const webinars = getWebinarBypresnterId(userExist?.user?.id);
+    const webinars = await getWebinarBypresnterId(userExist.user.id);
     return (
         <Tabs
             defaultValue='all'
@@ -25,25 +26,29 @@ const page = async (props: Props) => {
                 leftIcon={<HomeIcon className='h-4 w-4' />}
                 mainIcon={<Webcam className='h-5 w-5' />}
                 rightIcon={<Webcam className='h-4 w-4' />}
-                heading="The home to all your webinar "
-
-                placeholder="Search option"   >
-                <TabsList className='bg-transparent  space-x-3'>
-                    <TabsTrigger value='all' className='bg-secondary opacity-50 data-[state-active]:opacity-100 px-8 py-4 '>All</TabsTrigger>
-                    <TabsTrigger value='upcoming' className='bg-secondary  px-8 py-4 '>Upcoming</TabsTrigger>
-                    <TabsTrigger value='ended' className='bg-secondary  px-8 py-4 '>Ended</TabsTrigger>
-                </TabsList>
-
+                heading="Your webinars, at a glance"
+                placeholder="Search webinars">
+                <div className='flex flex-wrap items-center gap-3'>
+                    <TabsList className='bg-transparent space-x-2'>
+                        <TabsTrigger value='all' className='bg-secondary/70 data-[state-active]:bg-primary data-[state-active]:text-primary-foreground px-6 py-3'>All</TabsTrigger>
+                        <TabsTrigger value='upcoming' className='bg-secondary/70 data-[state-active]:bg-primary data-[state-active]:text-primary-foreground px-6 py-3'>Upcoming</TabsTrigger>
+                        <TabsTrigger value='ended' className='bg-secondary/70 data-[state-active]:bg-primary data-[state-active]:text-primary-foreground px-6 py-3'>Ended</TabsTrigger>
+                    </TabsList>
+                    <CreateWebinar />
+                </div>
             </PageHeader>
-            <TabsContent value='all' className='w-full grid grid-cols-1 sm:grid-cols-3 xl:grid-cols-4 place-items-center place-content-start  gap-x-6 gap-y-10'>
-                {
-                    (await webinars)?.length > 0 ?
-                        ((await webinars).map((webinar: Webinar, index: number) =>
-                            (<WebinarCard key={index} webinar={webinar}></WebinarCard>))) :
-                        (
-                            <div className='w-full h-[200px] flex justify-center items-center text-primary font-semibold  text-2xl'>No content found </div>
-                        )
-                }
+            <TabsContent value='all' className='w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 place-items-center place-content-start gap-x-6 gap-y-10'>
+                {webinars?.length ? (
+                    webinars.map((webinar: Webinar, index: number) => (
+                        <WebinarCard key={index} webinar={webinar} />
+                    ))
+                ) : (
+                    <div className='w-full col-span-full h-[240px] flex flex-col justify-center items-center gap-3 text-primary font-semibold text-2xl bg-muted/40 rounded-lg border border-dashed border-primary/40'>
+                        <p>No webinars yet</p>
+                        <p className='text-base font-normal text-muted-foreground mt-1'>Kick off your first session to start collecting leads.</p>
+                        <CreateWebinar />
+                    </div>
+                )}
             </TabsContent>
 
         </Tabs >

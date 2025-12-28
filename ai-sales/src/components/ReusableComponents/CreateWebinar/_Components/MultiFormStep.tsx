@@ -1,7 +1,8 @@
+"use client"
 import useWebinarStore from '@/store/useWebinarStore';
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { AlertCircle, Check, ChevronRight, ChevronRightIcon, Loader2 } from 'lucide-react';
+import { AlertCircle, Check, ChevronRight, Loader2 } from 'lucide-react';
 import { Separator } from '@radix-ui/react-context-menu';
 import { Button } from '@/components/ui/button';
 import { createWebinar } from '@/actions/webinar';
@@ -22,7 +23,7 @@ type Props = {
 };
 
 export default function MultiFormStep({ steps, onComplete }: Props) {
-  const { formData, validateStep, isSubmitting, setSubmitting, setModalOpen ,getStepValidationErrors } =
+  const { formData, validateStep, isSubmitting, setSubmitting, setModalOpen, getStepValidationErrors } =
     useWebinarStore();
 
 
@@ -38,7 +39,7 @@ export default function MultiFormStep({ steps, onComplete }: Props) {
   }, [currentStepIndex])
   const handleBack = () => {
     if (isFirstStep) {
-      setModalOpen(false);``
+      setModalOpen(false);
     } else {
       setCurrentStepIndex(currentStepIndex - 1)
       setValidationError(null)
@@ -49,7 +50,7 @@ export default function MultiFormStep({ steps, onComplete }: Props) {
       setValidationError(null);
       console.log('Current step:', currentStep.id);
 
-      
+
       const isValid = validateStep(currentStep.id as keyof typeof formData);
       console.log('Validation result:', isValid);
       const errors = getStepValidationErrors(currentStep.id);
@@ -63,7 +64,7 @@ export default function MultiFormStep({ steps, onComplete }: Props) {
         }
         return;
       }
-      
+
       if (!completedSteps.includes(currentStep.id)) {
         setCompletedSteps([...completedSteps, currentStep.id]);
       }
@@ -98,12 +99,12 @@ export default function MultiFormStep({ steps, onComplete }: Props) {
       toast.error(errorMessage);
     }
   };
-  
+
   return (
     <div className='flex flex-col h-full '>
       <div className='flex flex-col md:flex-row gap-6 h-full overflow-hidden'>
-        <div className='w-full  md:w-1/3 p-4 border-r border-gray-200 overflow-y-auto'>
-          <div className='flex flex-col space-y-6'>
+        <div className='w-full md:w-1/3 p-4 border-r border-border/70 bg-muted/30 overflow-y-auto rounded-lg md:rounded-none md:rounded-l-xl'>
+          <div className='flex flex-col space-y-4'>
             {
               steps.map((step, index) => {
                 const isCompleted = completedSteps.includes(step.id);
@@ -113,19 +114,15 @@ export default function MultiFormStep({ steps, onComplete }: Props) {
                 return (
                   <div key={step.id} className='relative'>
                     <div className='flex items-center space-x-3'>
-                      <div className=''
-                      >
+                      <div>
                         <motion.div
-                          className={`w-8 h-8 rounded-full flex items-center justify-center text-white ${isCompleted ? 'bg-green-500' : isActive ? 'bg-blue-500' : 'bg-gray-300'
-                            }`}
+                          className='w-9 h-9 rounded-full flex items-center justify-center text-white shadow-sm'
                           initial={false}
 
-                          animate={
-
-                            {
-                              background: isCurrent || isCompleted ? 'rgb(147,51, 200)' : 'rgb(209,213,219)'
-                              , scale: [isCurrent && !isCompleted ? 0.8 : 1, 1]
-                            }}
+                          animate={{
+                            background: isCurrent || isCompleted ? 'rgb(79,70,229)' : 'rgb(209,213,219)',
+                            scale: [isCurrent && !isCompleted ? 0.9 : 1, 1]
+                          }}
                           transition={{ duration: 0.2, delay: index * 0.1 }}
                         >
                           <AnimatePresence mode='wait'>
@@ -151,31 +148,27 @@ export default function MultiFormStep({ steps, onComplete }: Props) {
                             }
                           </AnimatePresence>
                         </motion.div>
-                        {
-                          index < steps.length - 1 && (
-                            <div className='absolute top-full left-4  -translate-x-1/2 w-0.5 h-12 bg-gray-400'>
-
-                              <motion.div
-                                initial={{ height: 0 }}
-                                animate={{ height: isPast || isCompleted ? '100%' : '0%' }}
-                                transition={{ duration: 0.5, ease: 'easeInOut' }}
-                                className='w-full h-full'
-                              />
-
-                            </div>
-                          )
-                        }
+                        {index < steps.length - 1 && (
+                          <div className='absolute top-full left-4 -translate-x-1/2 w-0.5 h-12 bg-border'>
+                            <motion.div
+                              initial={{ height: 0 }}
+                              animate={{ height: isPast || isCompleted ? '100%' : '0%' }}
+                              transition={{ duration: 0.5, ease: 'easeInOut' }}
+                              className='w-full h-full bg-primary'
+                            />
+                          </div>
+                        )}
                       </div>
-                      <div className='flex  w-full flex-col'>
+                      <div className='flex w-full flex-col'>
                         <motion.h3
                           animate={{
-                            color: isCurrent || isCompleted ? 'rgb(0, 0, 0)' : 'rgb(107, 114, 128)'
+                            color: isCurrent || isCompleted ? 'rgb(17, 24, 39)' : 'rgb(107, 114, 128)'
                           }}
                           transition={{ duration: 0.3 }}>
                           {step.title}
                         </motion.h3>
 
-                        <div className='text-xs text-gray-500'>
+                        <div className='text-xs text-muted-foreground'>
                           {step.description}
                         </div>
                       </div>
@@ -198,29 +191,28 @@ export default function MultiFormStep({ steps, onComplete }: Props) {
               transition={{ duration: 0.3 }}
               className='w-full'
             >
-              <div className='w-full flex-grow flex flex-col min-w-[330px]'>
-                <h1 className='text-xl w-full  font-semibold'>{currentStep.title}</h1>
-                <div className='w-full m-2'>{currentStep.description}</div>
+              <div className='w-full flex-grow flex flex-col min-w-[330px] gap-2'>
+                <h1 className='text-xl font-semibold text-foreground'>{currentStep.title}</h1>
+                <div className='text-sm text-muted-foreground'>{currentStep.description}</div>
               </div>
               {
                 <currentStep.component />
               }
-              {
-                validationError && (
-                  <div>
-                    <AlertCircle><p>{validationError}</p></AlertCircle>
-                  </div>
-                )
-              }
+              {validationError && (
+                <div className='mt-3 inline-flex items-center gap-2 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-sm text-destructive'>
+                  <AlertCircle className='h-4 w-4' />
+                  <p>{validationError}</p>
+                </div>
+              )}
             </motion.div >
           </AnimatePresence>
         </div>
       </div>
-      <div className='flex flex-row p-2 w-full justify-between '>
+      <div className='flex flex-row p-2 w-full justify-between'>
         <Button
           onClick={handleBack}
           disabled={isSubmitting}
-          className=''
+          variant={isFirstStep ? 'outline' : 'ghost'}
         >{
             isFirstStep ? 'Cancel' : 'Back'
           }</Button>

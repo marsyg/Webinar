@@ -1,8 +1,6 @@
 import { onAuthenticateUser } from '@/actions/auth';
-import { useUser } from '@clerk/nextjs';
-import { on } from 'events';
 import { redirect } from 'next/navigation';
-import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
+import { SidebarProvider, SidebarTrigger } from '@/components/ui/sidebar';
 import AppSidebar from '@/components/ReusableComponents/LayoutComponents/Sidebar';
 import React from 'react';
 import Header from '@/components/ReusableComponents/LayoutComponents/Header';
@@ -17,24 +15,18 @@ const Layout = async ({ children }: Props) => {
   }
 
   return (
-    <>
-      <div className='flex flex-row h-screen  '>
-        <SidebarProvider>
-          {/* {SIDEBAR} */}
-          <AppSidebar></AppSidebar>
-          <div className='w-full h-screen'>
-            {/* {HEADER} */}
-            <Header user={userExist.user} />
-            {/* {CHILDREN} */}
-            <div className='flex flex-col w-full  overflow-y-auto'>
-              <SidebarTrigger />
-              <div className='p-4'>{children}</div>
-            </div>
+    <div className='flex min-h-screen bg-background'>
+      <SidebarProvider>
+        <AppSidebar />
+        <div className='flex w-full flex-col'>
+          <Header user={userExist.user} />
+          <div className='flex w-full flex-col overflow-y-auto'>
+            <SidebarTrigger className='self-start px-4 pt-2' />
+            <div className='p-4 lg:p-6'>{children}</div>
           </div>
-        </SidebarProvider>
-      </div>
-
-    </>
+        </div>
+      </SidebarProvider>
+    </div>
   );
 };
 export default Layout;

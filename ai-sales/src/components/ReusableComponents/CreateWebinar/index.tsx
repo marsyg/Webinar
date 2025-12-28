@@ -1,3 +1,4 @@
+"use client"
 import { Button } from '@/components/ui/button';
 import {
   Dialog,
@@ -55,23 +56,26 @@ function CreateWebinar({ }: Props) {
 
     >
       <DialogTrigger className='bg-primary text-primary-foreground hover:bg-primary/90' asChild>
-        <Button className='rounded-2xl m-2 flex gap-2 items-center hover' onClick={() => { setModalOpen(true) }}><Plus /> Create Webinar </Button>
+        <Button className='rounded-xl m-0 flex gap-2 items-center shadow-md hover:shadow-lg transition' onClick={() => { setModalOpen(true) }}><Plus /> Create Webinar </Button>
       </DialogTrigger>
-      <DialogContent className=' sm:max-w-[800px] w-[95vw] max-h-[90vh] mx-auto p-2'>
-        {
-          isComplete ? (<div className='bg-muted text primary rounded-lg overflow-hidden'>
-            <DialogTitle>Webinar Created </DialogTitle>
-          </div>) : (
-            <>
-              <DialogTitle>Create Webinar</DialogTitle>
-              <MultiFormStep
-                steps={steps}
-                onComplete={handleComplete}
-
-              ></MultiFormStep>
-            </>
-          )
-        }
+      <DialogContent className='sm:max-w-[900px] w-[95vw] max-h-[90vh] mx-auto p-4 space-y-2 bg-background/95 backdrop-blur border-border/70'>
+        {isComplete ? (
+          <div className='rounded-lg border border-border/70 bg-muted/40 p-4 text-sm text-foreground'>
+            <DialogTitle className='text-lg font-semibold'>Webinar Created</DialogTitle>
+            <DialogDescription className='text-muted-foreground mt-2'>We generated your live link. Share it with your audience or continue editing your details.</DialogDescription>
+          </div>
+        ) : (
+          <>
+            <DialogHeader>
+              <DialogTitle className='text-xl font-semibold'>Create a webinar</DialogTitle>
+              <DialogDescription className='text-sm text-muted-foreground'>Fill in the details, pick your CTA, and finalize extras before launching.</DialogDescription>
+            </DialogHeader>
+            <MultiFormStep
+              steps={steps}
+              onComplete={handleComplete}
+            />
+          </>
+        )}
       </DialogContent>
     </Dialog>
   );

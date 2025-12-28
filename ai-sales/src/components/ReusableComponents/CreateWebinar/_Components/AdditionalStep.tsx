@@ -6,69 +6,57 @@ import { Label } from '@/components/ui/label'
 import { Switch } from '@/components/ui/switch'
 import { Input } from '@/components/ui/input'
 import { Info } from 'lucide-react'
-type Props = {}
+import { cn } from '@/lib/utils'
 
-function AdditionalStep({ }: Props) {
+function AdditionalStep() {
     const { formData, updateAdditionalInfo, getStepValidationErrors } = useWebinarStore()
     const { lookChat, couponCode, couponEnabled } = formData.additionalInfo ?? {}
-    function handleToggleLockChat(checked: boolean): void {
-        updateAdditionalInfo('lookChat', checked)
-    }
 
-    function handleToggleCoupon(checked: boolean): void {
-        updateAdditionalInfo('couponEnabled', checked)
-    }
-
-    function handleCouponCodeChange(event: React.ChangeEvent<HTMLInputElement>): void {
-        updateAdditionalInfo('couponCode', event.target.value)
-    }
     const errors = getStepValidationErrors('additionalInfo')
+
     return (
         <div className='space-y-8'>
-            <div className='flex items-center justify-between'>
-                <div className='' >
-                    <Label className='text-base font-medium'>Lock Chat </Label>
-                    <p className='text-sm text-gray-400'> Turn it on to make the chat visible to your users </p>
+            <div className='flex items-center justify-between rounded-lg border border-border/70 bg-muted/40 p-4'>
+                <div>
+                    <Label className='text-base font-medium'>Lock chat</Label>
+                    <p className='text-sm text-muted-foreground'>Keep chat read-only for attendees to avoid noise.</p>
                 </div>
                 <Switch
-                    id='lock-chat '
-                    onCheckedChange={handleToggleLockChat}
+                    id='lock-chat'
+                    onCheckedChange={(checked) => updateAdditionalInfo('lookChat', checked)}
                     checked={lookChat || false}
-                ></Switch>
+                />
             </div>
-            <div className='space-y-4'>
+
+            <div className='space-y-4 rounded-lg border border-border/70 bg-muted/40 p-4'>
                 <div className='flex items-center justify-between'>
-                    <div className='' >
-                        <Label htmlFor='coupon-enabled' className='text-base font-medium'> Coupon Code</Label>
-                        <p className='text-sm text-gray-400'> Turn it on to give discount to your viewers </p>
+                    <div>
+                        <Label htmlFor='coupon-enabled' className='text-base font-medium'>Coupon code</Label>
+                        <p className='text-sm text-muted-foreground'>Enable a discount for your attendees.</p>
                     </div>
                     <Switch
-                        id='=coupon-enabled'
-                        onCheckedChange={handleToggleCoupon}
+                        id='coupon-enabled'
+                        onCheckedChange={(checked) => updateAdditionalInfo('couponEnabled', checked)}
                         checked={couponEnabled || false}
-                    ></Switch>
+                    />
                 </div>
-                {
-                    couponEnabled
-                    && (
-                        <div className='space-y-2'>
-                            <Input
-                                id='coupon-code'
-                                value={couponCode || ''}
-                                onChange={handleCouponCodeChange}
-                                placeholder='Paste the code here'
-                                className={` ${'text-gray-500 border border-input  pl-9'} ${errors.couponCode && 'border-red-400 focus-visible:ring-red-400'} `}
-                            ></Input>
-                            {
-                                errors.couponCode && (<p className='text-sm text-red-400'>{errors.couponCode}</p>)
-                            }
-                            <div>
-                                <Info className='h-4 w-4 mt-0.5'></Info>
-                                <p>This coupon code is used to promote sale</p>
-                            </div>
+
+                {couponEnabled && (
+                    <div className='space-y-2'>
+                        <Input
+                            id='coupon-code'
+                            value={couponCode || ''}
+                            onChange={(event) => updateAdditionalInfo('couponCode', event.target.value)}
+                            placeholder='Paste or type the code'
+                            className={cn(errors.couponCode && 'border-destructive focus-visible:ring-destructive')}
+                        />
+                        {errors.couponCode && (<p className='text-sm text-destructive'>{errors.couponCode}</p>)}
+                        <div className='flex items-start gap-2 text-xs text-muted-foreground'>
+                            <Info className='h-4 w-4 mt-0.5' />
+                            <p>Share this code in follow-up emails or during the live session to boost conversions.</p>
                         </div>
-                    )
-                }
+                    </div>
+                )}
             </div>
 
         </div>

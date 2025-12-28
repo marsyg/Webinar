@@ -1,4 +1,4 @@
-import { Home, Video, Users, Bot, Circle } from 'lucide-react';
+import { Home, Video, Users, Bot, Circle, Settings } from 'lucide-react';
 
 export const sidebarData = [
   {
@@ -24,6 +24,12 @@ export const sidebarData = [
     title: 'AI Agents',
     icon: Bot,
     link: '/ai-agents',
+  },
+    {
+    id: 5,
+    title: 'Settings',
+    icon: Settings,
+    link: '/settings',
   },
 ];
 export const OnBoardingSteps = [

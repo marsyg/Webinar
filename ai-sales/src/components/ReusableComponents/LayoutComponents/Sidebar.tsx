@@ -6,11 +6,6 @@ import Link from 'next/link';
 import Icon from '../Icon';
 import { UserButton } from '@clerk/nextjs';
 import {
-  TooltipProvider,
-  Tooltip,
-  TooltipTrigger,
-} from '@/components/ui/tooltip';
-import {
   Sidebar,
   SidebarContent,
   SidebarGroup,
@@ -20,45 +15,49 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarFooter
-} from "@/components/ui/sidebar"
+} from "@/components/ui/sidebar";
+import { cn } from '@/lib/utils';
 
-import { icons } from 'lucide-react';
-type Props = {
-
-}
-function AppSidebar(props: Props) {
+function AppSidebar() {
   const pathname = usePathname();
 
   return (
-    <>
-      <Sidebar>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Application</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {sidebarData.map((item) => (
-                  <TooltipProvider key={item.id}>
-                    <SidebarMenuItem key={item.title}>
-                      <SidebarMenuButton asChild>
-
-                        <a href={item.link}>
-                          <Icon icon={item.icon}></Icon>
-                          <span className='hidden text-2xl sm:inline'>{item.title}</span>
-                        </a>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  </TooltipProvider>
-
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarFooter><UserButton></UserButton></SidebarFooter>
-      </Sidebar>
-      
-    </>
+    <Sidebar>
+      <SidebarContent>
+        <SidebarGroup>
+          <SidebarGroupLabel className='text-xs font-semibold uppercase tracking-wide text-muted-foreground'>Navigation</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {sidebarData.map((item) => {
+                const active = pathname.startsWith(item.link);
+                return (
+                  <SidebarMenuItem key={item.id}>
+                    <SidebarMenuButton asChild className={cn(
+                      'group relative rounded-xl px-3 py-2 transition',
+                      active ? 'bg-primary/10 text-primary' : 'hover:bg-muted'
+                    )}>
+                      <Link href={item.link} aria-current={active ? 'page' : undefined} className='flex items-center gap-3'>
+                        <span className={cn('flex h-9 w-9 items-center justify-center rounded-lg bg-muted text-foreground transition group-hover:scale-105',
+                          active && 'bg-primary/15 text-primary')}>
+                          <Icon icon={item.icon} />
+                        </span>
+                        <span className='hidden text-sm font-semibold sm:inline'>{item.title}</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+      </SidebarContent>
+      <SidebarFooter className='border-t border-border/70 px-3 py-4'>
+        <div className='flex items-center justify-between rounded-xl bg-muted/60 px-3 py-2'>
+          <span className='text-xs font-medium text-muted-foreground'>Account</span>
+          <UserButton />
+        </div>
+      </SidebarFooter>
+    </Sidebar>
   );
 }
 
